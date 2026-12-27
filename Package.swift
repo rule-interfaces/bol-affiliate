@@ -131,6 +131,7 @@ let package = Package(
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "JSON", package: "json"),
                 .product(name: "GS1 General Specifications Standard", package: "gs1-general-specifications-standard"),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "Clock Concurrency", package: "clock", condition: .when(traits: ["HTTPClient"])),

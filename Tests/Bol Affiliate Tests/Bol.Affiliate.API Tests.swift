@@ -5,6 +5,7 @@ import HTTP
 import HTTP_Router
 import HTTP_Router_Interface
 import IETF_RFC_9110
+import JSON
 import Testing
 
 @Suite struct `Bol.Affiliate.API Tests` {}
@@ -60,6 +61,21 @@ extension `Bol.Affiliate.API Tests` {
 
         #expect(offer.ultimateOrderTime == "23:59")
         #expect(offer.maxDeliveryDate?.text == "2023-08-18")
+    }
+
+    static func members(_ text: Swift.String) throws -> [Swift.String: JSON] {
+        let bytes = Self.bytes(text)
+        return Dictionary(uniqueKeysWithValues: (try JSON.coder.parse(bytes.span).object ?? []).map { ($0.key, $0.value) })
+    }
+
+    @Test
+    func `an offer with the examples of the description is written back as it was read`() throws {
+        let example =
+            #"{"ean":"0842776106209","countryCode":"NL","condition":"NEW","isPreOrder":false,"price":6.99,"strikethroughPrice":9.45,"ultimateOrderTime":"23:59","minDeliveryDate":"2023-08-17","maxDeliveryDate":"2023-08-18","deliveryDescription":"Op voorraad. Voor 23:59 besteld, morgen in huis","url":"https://www.bol.com/nl/p/1","releaseDate":"2023-10-28","seller":{"name":"bol"}}"#
+        let offer = try Bol.Affiliate.ProductBestOfferResponse.coder.parse(json: try JSON.coder.parse(Self.bytes(example).span))
+        let written = try Bol.Affiliate.ProductBestOfferResponse.coder.json(offer)
+
+        #expect(written.object.map { Dictionary(uniqueKeysWithValues: $0.map { ($0.key, $0.value) }) } == (try Self.members(example)))
     }
 
     @Test
