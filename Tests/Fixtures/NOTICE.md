@@ -14,3 +14,7 @@ We found no address at which these two files can be downloaded: each description
 The files state no open licence. They are bol's and stand under bol's terms. They name no terms themselves; the API stands under https://affiliate.bol.com/nl/algemene-voorwaarden/.
 
 They are published here by a decision of the maintainer and not by a permission of bol. The licences of this repository, AGPL 3.0 only and the commercial licence, cover only what this repository adds, not these files. This package is independent of bol and not affiliated with it.
+
+## What the package changes
+
+The files themselves are unchanged. `profile.json` changes what is read from them: an EAN is a GTIN; the time `ultimateOrderTime` is plain text, since its example lacks the seconds the stated format requires; and the Catalog API's common prefix `/marketing/catalog/v1` stands in its server and not in its paths.

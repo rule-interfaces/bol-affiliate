@@ -1,0 +1,627 @@
+{
+  "namespace": "Bol.Affiliate",
+  "module": "Bol Affiliate",
+  "outer": "Bol",
+  "also": [
+    "Tests/Fixtures/reporting-api-v2.json"
+  ],
+  "renames": {
+    "Tests/Fixtures/reporting-api-v2.json": {
+      "Problem": "ReportingProblem"
+    }
+  },
+  "formatTypes": {
+    "gtin": {
+      "type": "GS1.GeneralSpecificationsStandard.GTIN",
+      "module": "GS1_General_Specifications_Standard",
+      "json": "GS1_General_Specifications_Standard_JSON",
+      "form": "GS1_General_Specifications_Standard_Form"
+    }
+  },
+  "corrections": {
+    "components": {
+      "schemas": {
+        "EAN": {
+          "format": "gtin"
+        },
+        "Offer": {
+          "properties": {
+            "ultimateOrderTime": {
+              "format": null
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://api.bol.com/marketing/catalog/v1"
+      }
+    ],
+    "paths": {
+      "/marketing/catalog/v1/products/{ean}": null,
+      "/marketing/catalog/v1/products/{ean}/offers/best": null,
+      "/marketing/catalog/v1/products/{ean}/media": null,
+      "/marketing/catalog/v1/products/{ean}/ratings": null,
+      "/marketing/catalog/v1/products/{ean}/categories": null,
+      "/marketing/catalog/v1/products/{ean}/variants": null,
+      "/marketing/catalog/v1/products/{ean}/recommendations": null,
+      "/marketing/catalog/v1/products/search": null,
+      "/marketing/catalog/v1/products/lists/popular": null,
+      "/marketing/catalog/v1/products/{bolProductId}/to-ean": null,
+      "/products/{ean}": {
+        "get": {
+          "tags": [
+            "Products"
+          ],
+          "operationId": "getProduct",
+          "summary": "Get information about a product.",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/acceptLanguage"
+            },
+            {
+              "$ref": "#/components/parameters/ean"
+            },
+            {
+              "$ref": "#/components/parameters/country"
+            },
+            {
+              "$ref": "#/components/parameters/includeSpecifications"
+            },
+            {
+              "$ref": "#/components/parameters/includeImage"
+            },
+            {
+              "$ref": "#/components/parameters/includeOffer"
+            },
+            {
+              "$ref": "#/components/parameters/includeRating"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "headers": {
+                "Content-Language": {
+                  "$ref": "#/components/headers/ContentLanguageHeader"
+                },
+                "Cache-Control": {
+                  "$ref": "#/components/headers/CacheControlHeader"
+                }
+              },
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProductResponse"
+                  }
+                }
+              }
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound"
+            },
+            "406": {
+              "$ref": "#/components/responses/NotAcceptable"
+            },
+            "500": {
+              "$ref": "#/components/responses/InternalServerError"
+            },
+            "503": {
+              "$ref": "#/components/responses/ServiceUnavailable"
+            }
+          }
+        }
+      },
+      "/products/{ean}/offers/best": {
+        "get": {
+          "tags": [
+            "Products"
+          ],
+          "operationId": "getProductBestOffer",
+          "summary": "Get the best offer for a product.",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/acceptLanguage"
+            },
+            {
+              "$ref": "#/components/parameters/ean"
+            },
+            {
+              "$ref": "#/components/parameters/country"
+            },
+            {
+              "$ref": "#/components/parameters/includeSeller"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "headers": {
+                "Content-Language": {
+                  "$ref": "#/components/headers/ContentLanguageHeader"
+                },
+                "Cache-Control": {
+                  "$ref": "#/components/headers/CacheControlHeader"
+                }
+              },
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProductBestOfferResponse"
+                  }
+                }
+              }
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "404": {
+              "description": "Not found: the product is unavailable to order, or the given EAN is not known.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              }
+            },
+            "406": {
+              "$ref": "#/components/responses/NotAcceptable"
+            },
+            "500": {
+              "$ref": "#/components/responses/InternalServerError"
+            },
+            "503": {
+              "$ref": "#/components/responses/ServiceUnavailable"
+            }
+          }
+        }
+      },
+      "/products/{ean}/media": {
+        "get": {
+          "tags": [
+            "Products"
+          ],
+          "operationId": "getProductMedia",
+          "summary": "Get the media for a product.",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/ean"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProductMediaResponse"
+                  }
+                }
+              }
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound"
+            },
+            "500": {
+              "$ref": "#/components/responses/InternalServerError"
+            },
+            "503": {
+              "$ref": "#/components/responses/ServiceUnavailable"
+            }
+          }
+        }
+      },
+      "/products/{ean}/ratings": {
+        "get": {
+          "tags": [
+            "Products"
+          ],
+          "operationId": "getProductRating",
+          "summary": "Get an average rating and rating distribution for a product.",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/ean"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "headers": {
+                "Cache-Control": {
+                  "$ref": "#/components/headers/CacheControlHeader"
+                }
+              },
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProductRatingResponse"
+                  }
+                }
+              }
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound"
+            },
+            "500": {
+              "$ref": "#/components/responses/InternalServerError"
+            },
+            "503": {
+              "$ref": "#/components/responses/ServiceUnavailable"
+            }
+          }
+        }
+      },
+      "/products/{ean}/categories": {
+        "get": {
+          "tags": [
+            "Products"
+          ],
+          "operationId": "getProductCategories",
+          "summary": "Get the categories the product is placed in.",
+          "description": "Get the categories the product is placed in on the bol website.",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/acceptLanguage"
+            },
+            {
+              "$ref": "#/components/parameters/ean"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "headers": {
+                "Content-Language": {
+                  "$ref": "#/components/headers/ContentLanguageHeader"
+                }
+              },
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProductCategoriesResponse"
+                  }
+                }
+              }
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound"
+            },
+            "406": {
+              "$ref": "#/components/responses/NotAcceptable"
+            },
+            "500": {
+              "$ref": "#/components/responses/InternalServerError"
+            },
+            "503": {
+              "$ref": "#/components/responses/ServiceUnavailable"
+            }
+          }
+        }
+      },
+      "/products/{ean}/variants": {
+        "get": {
+          "tags": [
+            "Products"
+          ],
+          "operationId": "getProductVariants",
+          "summary": "Get the variants of the given product.",
+          "description": "Get the variants of the given product. These variants are grouped under a key, e.g. the color or size of a shoe.",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/acceptLanguage"
+            },
+            {
+              "$ref": "#/components/parameters/ean"
+            },
+            {
+              "name": "country-code",
+              "in": "query",
+              "description": "The country in which variants are available.",
+              "required": true,
+              "schema": {
+                "$ref": "#/components/schemas/CountryCode"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "headers": {
+                "Content-Language": {
+                  "$ref": "#/components/headers/ContentLanguageHeader"
+                }
+              },
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProductVariantsResponse"
+                  }
+                }
+              }
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound"
+            },
+            "406": {
+              "$ref": "#/components/responses/NotAcceptable"
+            },
+            "500": {
+              "$ref": "#/components/responses/InternalServerError"
+            },
+            "503": {
+              "$ref": "#/components/responses/ServiceUnavailable"
+            }
+          }
+        }
+      },
+      "/products/{ean}/recommendations": {
+        "get": {
+          "tags": [
+            "Products"
+          ],
+          "operationId": "getProductRecommendations",
+          "summary": "Get the recommended products based on the given product.",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/ean"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "headers": {
+                "Content-Language": {
+                  "$ref": "#/components/headers/ContentLanguageHeader"
+                }
+              },
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProductRecommendationsResponse"
+                  }
+                }
+              }
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound"
+            },
+            "500": {
+              "$ref": "#/components/responses/InternalServerError"
+            },
+            "503": {
+              "$ref": "#/components/responses/ServiceUnavailable"
+            }
+          }
+        }
+      },
+      "/products/search": {
+        "get": {
+          "tags": [
+            "Products"
+          ],
+          "operationId": "searchProducts",
+          "summary": "Search for products.",
+          "description": "Search for products by search term (mandatory), category id and refinements. If specified via the `include-relevant-categories` and `include-relevant-refinements` parameters, the response will contain extra information about respectively the relevant categories and refinements.",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/acceptLanguage"
+            },
+            {
+              "$ref": "#/components/parameters/searchTerm"
+            },
+            {
+              "$ref": "#/components/parameters/categoryId"
+            },
+            {
+              "$ref": "#/components/parameters/refinements"
+            },
+            {
+              "$ref": "#/components/parameters/rangeRefinements"
+            },
+            {
+              "$ref": "#/components/parameters/country"
+            },
+            {
+              "$ref": "#/components/parameters/page"
+            },
+            {
+              "$ref": "#/components/parameters/page-size"
+            },
+            {
+              "$ref": "#/components/parameters/sort"
+            },
+            {
+              "$ref": "#/components/parameters/includeRelevantCategories"
+            },
+            {
+              "$ref": "#/components/parameters/includeRelevantRefinements"
+            },
+            {
+              "$ref": "#/components/parameters/includeImage"
+            },
+            {
+              "$ref": "#/components/parameters/includeOffer"
+            },
+            {
+              "$ref": "#/components/parameters/includeRating"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Success",
+              "headers": {
+                "Content-Language": {
+                  "$ref": "#/components/headers/ContentLanguageHeader"
+                },
+                "Cache-Control": {
+                  "$ref": "#/components/headers/CacheControlHeader"
+                }
+              },
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProductSearchResponse"
+                  }
+                }
+              }
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "406": {
+              "$ref": "#/components/responses/NotAcceptable"
+            },
+            "500": {
+              "$ref": "#/components/responses/InternalServerError"
+            },
+            "503": {
+              "$ref": "#/components/responses/ServiceUnavailable"
+            }
+          }
+        }
+      },
+      "/products/lists/popular": {
+        "get": {
+          "tags": [
+            "Products"
+          ],
+          "operationId": "listPopularProducts",
+          "summary": "Get the most popular products.",
+          "description": "Get the most popular products based on the supplied category id and refinements.",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/acceptLanguage"
+            },
+            {
+              "$ref": "#/components/parameters/categoryId"
+            },
+            {
+              "$ref": "#/components/parameters/refinements"
+            },
+            {
+              "$ref": "#/components/parameters/rangeRefinements"
+            },
+            {
+              "$ref": "#/components/parameters/country"
+            },
+            {
+              "$ref": "#/components/parameters/page"
+            },
+            {
+              "$ref": "#/components/parameters/page-size"
+            },
+            {
+              "$ref": "#/components/parameters/includeRelevantCategories"
+            },
+            {
+              "$ref": "#/components/parameters/includeRelevantRefinements"
+            },
+            {
+              "$ref": "#/components/parameters/includeImage"
+            },
+            {
+              "$ref": "#/components/parameters/includeOffer"
+            },
+            {
+              "$ref": "#/components/parameters/includeRating"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "headers": {
+                "Content-Language": {
+                  "$ref": "#/components/headers/ContentLanguageHeader"
+                },
+                "Cache-Control": {
+                  "$ref": "#/components/headers/CacheControlHeader"
+                }
+              },
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProductListResponse"
+                  }
+                }
+              }
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "406": {
+              "$ref": "#/components/responses/NotAcceptable"
+            },
+            "500": {
+              "$ref": "#/components/responses/InternalServerError"
+            },
+            "503": {
+              "$ref": "#/components/responses/ServiceUnavailable"
+            }
+          }
+        }
+      },
+      "/products/{bolProductId}/to-ean": {
+        "get": {
+          "tags": [
+            "Converter"
+          ],
+          "operationId": "convertBolProductIdToEan",
+          "summary": "Converts a given bolProductId to EAN.",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/bolProductId"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ConverterResponse"
+                  }
+                }
+              }
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound"
+            },
+            "500": {
+              "$ref": "#/components/responses/InternalServerError"
+            },
+            "503": {
+              "$ref": "#/components/responses/ServiceUnavailable"
+            }
+          }
+        }
+      }
+    }
+  },
+  "steps": {
+    "/products/{ean}": "product",
+    "/products/{bolProductId}": "bolProduct"
+  }
+}

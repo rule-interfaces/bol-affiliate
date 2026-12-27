@@ -1,0 +1,263 @@
+{
+  "calls": {
+    "GET /commission-report": "commissionReport.get",
+    "GET /order-report": "orderReport.get",
+    "GET /products/lists/popular": "products.lists.popular.get",
+    "GET /products/search": "products.search.get",
+    "GET /products/{bolProductId}/to-ean": "bolProduct(_:).toEan.get",
+    "GET /products/{ean}": "product(_:).get",
+    "GET /products/{ean}/categories": "product(_:).categories.get",
+    "GET /products/{ean}/media": "product(_:).media.get",
+    "GET /products/{ean}/offers/best": "product(_:).offers.best.get",
+    "GET /products/{ean}/ratings": "product(_:).ratings.get",
+    "GET /products/{ean}/recommendations": "product(_:).recommendations.get",
+    "GET /products/{ean}/variants": "product(_:).variants.get",
+    "GET /promotion-report": "promotionReport.get"
+  },
+  "cases": {
+    "Bol.Affiliate.API.Products.Categories.Reply.GetHeaders.Values.ContentLanguage": {
+      "fr": "fr",
+      "fr-BE": "frBe",
+      "nl": "nl",
+      "nl-BE": "nlBe",
+      "nl-NL": "nlNl"
+    },
+    "Bol.Affiliate.API.Products.Categories.Request.GetHeaders.Values.AcceptLanguage": {
+      "fr": "fr",
+      "fr-BE": "frBe",
+      "nl": "nl",
+      "nl-BE": "nlBe",
+      "nl-NL": "nlNl"
+    },
+    "Bol.Affiliate.API.Products.Lists.Popular.Reply.GetHeaders.Values.ContentLanguage": {
+      "fr": "fr",
+      "fr-BE": "frBe",
+      "nl": "nl",
+      "nl-BE": "nlBe",
+      "nl-NL": "nlNl"
+    },
+    "Bol.Affiliate.API.Products.Lists.Popular.Request.GetHeaders.Values.AcceptLanguage": {
+      "fr": "fr",
+      "fr-BE": "frBe",
+      "nl": "nl",
+      "nl-BE": "nlBe",
+      "nl-NL": "nlNl"
+    },
+    "Bol.Affiliate.API.Products.Lists.Popular.Request.GetQuery.CountryCode": {
+      "BE": "be",
+      "NL": "nl"
+    },
+    "Bol.Affiliate.API.Products.Offers.Best.Reply.GetHeaders.Values.ContentLanguage": {
+      "fr": "fr",
+      "fr-BE": "frBe",
+      "nl": "nl",
+      "nl-BE": "nlBe",
+      "nl-NL": "nlNl"
+    },
+    "Bol.Affiliate.API.Products.Offers.Best.Request.GetHeaders.Values.AcceptLanguage": {
+      "fr": "fr",
+      "fr-BE": "frBe",
+      "nl": "nl",
+      "nl-BE": "nlBe",
+      "nl-NL": "nlNl"
+    },
+    "Bol.Affiliate.API.Products.Offers.Best.Request.GetQuery.CountryCode": {
+      "BE": "be",
+      "NL": "nl"
+    },
+    "Bol.Affiliate.API.Products.Recommendations.Reply.GetHeaders.Values.ContentLanguage": {
+      "fr": "fr",
+      "fr-BE": "frBe",
+      "nl": "nl",
+      "nl-BE": "nlBe",
+      "nl-NL": "nlNl"
+    },
+    "Bol.Affiliate.API.Products.Reply.GetHeaders.Values.ContentLanguage": {
+      "fr": "fr",
+      "fr-BE": "frBe",
+      "nl": "nl",
+      "nl-BE": "nlBe",
+      "nl-NL": "nlNl"
+    },
+    "Bol.Affiliate.API.Products.Request.GetHeaders.Values.AcceptLanguage": {
+      "fr": "fr",
+      "fr-BE": "frBe",
+      "nl": "nl",
+      "nl-BE": "nlBe",
+      "nl-NL": "nlNl"
+    },
+    "Bol.Affiliate.API.Products.Request.GetQuery.CountryCode": {
+      "BE": "be",
+      "NL": "nl"
+    },
+    "Bol.Affiliate.API.Products.Search.Reply.GetHeaders.Values.ContentLanguage": {
+      "fr": "fr",
+      "fr-BE": "frBe",
+      "nl": "nl",
+      "nl-BE": "nlBe",
+      "nl-NL": "nlNl"
+    },
+    "Bol.Affiliate.API.Products.Search.Request.GetHeaders.Values.AcceptLanguage": {
+      "fr": "fr",
+      "fr-BE": "frBe",
+      "nl": "nl",
+      "nl-BE": "nlBe",
+      "nl-NL": "nlNl"
+    },
+    "Bol.Affiliate.API.Products.Search.Request.GetQuery.CountryCode": {
+      "BE": "be",
+      "NL": "nl"
+    },
+    "Bol.Affiliate.API.Products.Search.Request.GetQuery.Sort": {
+      "POPULARITY": "popularity",
+      "PRICE_ASC": "priceAsc",
+      "PRICE_DESC": "priceDesc",
+      "RATING": "rating",
+      "RELEASE_DATE": "releaseDate",
+      "RELEVANCE": "relevance"
+    },
+    "Bol.Affiliate.API.Products.Variants.Reply.GetHeaders.Values.ContentLanguage": {
+      "fr": "fr",
+      "fr-BE": "frBe",
+      "nl": "nl",
+      "nl-BE": "nlBe",
+      "nl-NL": "nlNl"
+    },
+    "Bol.Affiliate.API.Products.Variants.Request.GetHeaders.Values.AcceptLanguage": {
+      "fr": "fr",
+      "fr-BE": "frBe",
+      "nl": "nl",
+      "nl-BE": "nlBe",
+      "nl-NL": "nlNl"
+    },
+    "Bol.Affiliate.API.Products.Variants.Request.GetQuery.CountryCode": {
+      "BE": "be",
+      "NL": "nl"
+    },
+    "Bol.Affiliate.ProductBestOfferResponse.Condition": {
+      "AS_NEW": "asNew",
+      "BAD": "bad",
+      "GOOD": "good",
+      "MODERATE": "moderate",
+      "NEW": "new",
+      "REASONABLE": "reasonable"
+    },
+    "Bol.Affiliate.ProductBestOfferResponse.CountryCode": {
+      "BE": "be",
+      "NL": "nl"
+    },
+    "Bol.Affiliate.ProductGpc.Level": {
+      "CHUNK": "chunk",
+      "SEGMENT": "segment"
+    }
+  },
+  "nested": [
+    "Bol.Affiliate.API.CommissionReport.Request.GetQuery",
+    "Bol.Affiliate.API.OrderReport.Request.GetQuery",
+    "Bol.Affiliate.API.Products.Categories.Reply.GetHeaders",
+    "Bol.Affiliate.API.Products.Categories.Reply.GetHeaders.Values",
+    "Bol.Affiliate.API.Products.Categories.Reply.GetHeaders.Values.ContentLanguage",
+    "Bol.Affiliate.API.Products.Categories.Request.GetHeaders",
+    "Bol.Affiliate.API.Products.Categories.Request.GetHeaders.Values",
+    "Bol.Affiliate.API.Products.Categories.Request.GetHeaders.Values.AcceptLanguage",
+    "Bol.Affiliate.API.Products.Lists.Popular.Reply.GetHeaders",
+    "Bol.Affiliate.API.Products.Lists.Popular.Reply.GetHeaders.Values",
+    "Bol.Affiliate.API.Products.Lists.Popular.Reply.GetHeaders.Values.ContentLanguage",
+    "Bol.Affiliate.API.Products.Lists.Popular.Request.GetHeaders",
+    "Bol.Affiliate.API.Products.Lists.Popular.Request.GetHeaders.Values",
+    "Bol.Affiliate.API.Products.Lists.Popular.Request.GetHeaders.Values.AcceptLanguage",
+    "Bol.Affiliate.API.Products.Lists.Popular.Request.GetQuery",
+    "Bol.Affiliate.API.Products.Lists.Popular.Request.GetQuery.CountryCode",
+    "Bol.Affiliate.API.Products.Offers.Best.Reply.GetHeaders",
+    "Bol.Affiliate.API.Products.Offers.Best.Reply.GetHeaders.Values",
+    "Bol.Affiliate.API.Products.Offers.Best.Reply.GetHeaders.Values.ContentLanguage",
+    "Bol.Affiliate.API.Products.Offers.Best.Request.GetHeaders",
+    "Bol.Affiliate.API.Products.Offers.Best.Request.GetHeaders.Values",
+    "Bol.Affiliate.API.Products.Offers.Best.Request.GetHeaders.Values.AcceptLanguage",
+    "Bol.Affiliate.API.Products.Offers.Best.Request.GetQuery",
+    "Bol.Affiliate.API.Products.Offers.Best.Request.GetQuery.CountryCode",
+    "Bol.Affiliate.API.Products.Ratings.Reply.GetHeaders",
+    "Bol.Affiliate.API.Products.Ratings.Reply.GetHeaders.Values",
+    "Bol.Affiliate.API.Products.Recommendations.Reply.GetHeaders",
+    "Bol.Affiliate.API.Products.Recommendations.Reply.GetHeaders.Values",
+    "Bol.Affiliate.API.Products.Recommendations.Reply.GetHeaders.Values.ContentLanguage",
+    "Bol.Affiliate.API.Products.Reply.GetHeaders",
+    "Bol.Affiliate.API.Products.Reply.GetHeaders.Values",
+    "Bol.Affiliate.API.Products.Reply.GetHeaders.Values.ContentLanguage",
+    "Bol.Affiliate.API.Products.Request.GetHeaders",
+    "Bol.Affiliate.API.Products.Request.GetHeaders.Values",
+    "Bol.Affiliate.API.Products.Request.GetHeaders.Values.AcceptLanguage",
+    "Bol.Affiliate.API.Products.Request.GetQuery",
+    "Bol.Affiliate.API.Products.Request.GetQuery.CountryCode",
+    "Bol.Affiliate.API.Products.Search.Reply.GetHeaders",
+    "Bol.Affiliate.API.Products.Search.Reply.GetHeaders.Values",
+    "Bol.Affiliate.API.Products.Search.Reply.GetHeaders.Values.ContentLanguage",
+    "Bol.Affiliate.API.Products.Search.Request.GetHeaders",
+    "Bol.Affiliate.API.Products.Search.Request.GetHeaders.Values",
+    "Bol.Affiliate.API.Products.Search.Request.GetHeaders.Values.AcceptLanguage",
+    "Bol.Affiliate.API.Products.Search.Request.GetQuery",
+    "Bol.Affiliate.API.Products.Search.Request.GetQuery.CountryCode",
+    "Bol.Affiliate.API.Products.Search.Request.GetQuery.Sort",
+    "Bol.Affiliate.API.Products.Variants.Reply.GetHeaders",
+    "Bol.Affiliate.API.Products.Variants.Reply.GetHeaders.Values",
+    "Bol.Affiliate.API.Products.Variants.Reply.GetHeaders.Values.ContentLanguage",
+    "Bol.Affiliate.API.Products.Variants.Request.GetHeaders",
+    "Bol.Affiliate.API.Products.Variants.Request.GetHeaders.Values",
+    "Bol.Affiliate.API.Products.Variants.Request.GetHeaders.Values.AcceptLanguage",
+    "Bol.Affiliate.API.Products.Variants.Request.GetQuery",
+    "Bol.Affiliate.API.Products.Variants.Request.GetQuery.CountryCode",
+    "Bol.Affiliate.API.PromotionReport.Request.GetQuery",
+    "Bol.Affiliate.ProductBestOfferResponse.Condition",
+    "Bol.Affiliate.ProductBestOfferResponse.CountryCode",
+    "Bol.Affiliate.ProductGpc.Level"
+  ],
+  "operations": {
+    "GET /commission-report": "commissionReport.get(_:)",
+    "GET /order-report": "orderReport.get(_:)",
+    "GET /products/lists/popular": "products.lists.popular.get(_:_:)",
+    "GET /products/search": "products.search.get(_:_:)",
+    "GET /products/{bolProductId}/to-ean": "products.toEan.get(bolProductId:)",
+    "GET /products/{ean}": "products.get(ean:_:_:)",
+    "GET /products/{ean}/categories": "products.categories.get(ean:_:)",
+    "GET /products/{ean}/media": "products.media.get(ean:)",
+    "GET /products/{ean}/offers/best": "products.offers.best.get(ean:_:_:)",
+    "GET /products/{ean}/ratings": "products.ratings.get(ean:)",
+    "GET /products/{ean}/recommendations": "products.recommendations.get(ean:)",
+    "GET /products/{ean}/variants": "products.variants.get(ean:_:_:)",
+    "GET /promotion-report": "promotionReport.get(_:)"
+  },
+  "types": {
+    "CommissionReportResponseV2": "CommissionReportResponseV2",
+    "CommissionV2": "CommissionV2",
+    "ConverterResponse": "ConverterResponse",
+    "ImageRendition": "ImageRendition",
+    "MainProductImage": "MainProductImage",
+    "OrderItemV2": "OrderItemV2",
+    "OrderReportResponseV2": "OrderReportResponseV2",
+    "ProductBestOfferResponse": "ProductBestOfferResponse",
+    "ProductCategoriesResponse": "ProductCategoriesResponse",
+    "ProductCategoryTree": "ProductCategoryTree",
+    "ProductGpc": "ProductGpc",
+    "ProductImage": "ProductImage",
+    "ProductListResponse": "ProductListResponse",
+    "ProductMediaResponse": "ProductMediaResponse",
+    "ProductOffer": "ProductOffer",
+    "ProductRatingDistribution": "ProductRatingDistribution",
+    "ProductRatingResponse": "ProductRatingResponse",
+    "ProductRecommendationsResponse": "ProductRecommendationsResponse",
+    "ProductResponse": "ProductResponse",
+    "ProductSearchResponse": "ProductSearchResponse",
+    "ProductSpecification": "ProductSpecification",
+    "ProductSpecificationGroup": "ProductSpecificationGroup",
+    "ProductVariant": "ProductVariant",
+    "ProductVariantGroup": "ProductVariantGroup",
+    "ProductVariantsResponse": "ProductVariantsResponse",
+    "PromotionReportResponseV2": "PromotionReportResponseV2",
+    "PromotionV2": "PromotionV2",
+    "RangeRefinement": "RangeRefinement",
+    "Refinement": "Refinement",
+    "RefinementValue": "RefinementValue",
+    "RelevantRefinements": "RelevantRefinements",
+    "Seller": "Seller"
+  }
+}
