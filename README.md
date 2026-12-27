@@ -2,7 +2,7 @@
 
 An unofficial interface for bol's affiliate APIs. Independent of bol, and not affiliated with it.
 
-Use this package when a program shows products from bol's catalogue as an affiliate and reads its affiliate reports. The package itself is not written yet.
+Use this package when a program shows products from bol's catalogue as an affiliate and reads its affiliate reports. So far it holds only its namespace; the interface itself is not written yet.
 
 Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year. Both cover only what this repository adds, not bol's own files.
 
