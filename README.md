@@ -6,7 +6,7 @@ bol's affiliate APIs as Swift contracts and types. Independent of bol.
 
 Class: composition.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
@@ -14,6 +14,30 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Bol Affiliate", package: "bol-affiliate")`
 - `.product(name: "Bol Affiliate HTTP Client", package: "bol-affiliate")`, which needs `traits: ["HTTPClient"]` on the `.package` line
 - `.product(name: "Bol Affiliate Test Support", package: "bol-affiliate")`
+
+Module `Async` here has the same name as the one of vapor/core; to use both, write:
+
+`.product(name: "Async", package: "core", moduleAliases: ["Async": "VaporAsync"])`
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `HTTP` here has the same name as the one of Zewo/zewo, and no alias is known to build both into one app.
+
+Module `Path` here has the same name as the one of mxcl/path.swift; to use both, write:
+
+`.product(name: "Path", package: "path.swift", moduleAliases: ["Path": "MXPath"])`
+
+Module `Path` here has the same name as the one of mxcl/swift-sh, and no alias is known to build both into one app.
+
+Module `Storage` here has the same name as the one of supabase/supabase-swift; to use both, write:
+
+`.product(name: "Storage", package: "supabase-swift", moduleAliases: ["Storage": "SupabaseStorage"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
@@ -33,6 +57,187 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - tvOS 27
 - watchOS 27
 - visionOS 27
+
+## Interface
+
+### Bol_Affiliate
+
+- `Bol.Affiliate.API` (typealias)
+- `Bol.Affiliate.Path` (struct)
+- `Bol.Affiliate.Path.BolProduct` (struct)
+- `Bol.Affiliate.Path.BolProduct.ToEan` (struct)
+- `Bol.Affiliate.Path.CommissionReport` (struct)
+- `Bol.Affiliate.Path.OrderReport` (struct)
+- `Bol.Affiliate.Path.Product` (struct)
+- `Bol.Affiliate.Path.Product.Categories` (struct)
+- `Bol.Affiliate.Path.Product.Media` (struct)
+- `Bol.Affiliate.Path.Product.Offers` (struct)
+- `Bol.Affiliate.Path.Product.Offers.Best` (struct)
+- `Bol.Affiliate.Path.Product.Ratings` (struct)
+- `Bol.Affiliate.Path.Product.Recommendations` (struct)
+- `Bol.Affiliate.Path.Product.Variants` (struct)
+- `Bol.Affiliate.Path.Products` (struct)
+- `Bol.Affiliate.Path.Products.Lists` (struct)
+- `Bol.Affiliate.Path.Products.Lists.Popular` (struct)
+- `Bol.Affiliate.Path.Products.Search` (struct)
+- `Bol.Affiliate.Path.PromotionReport` (struct)
+- `BolAffiliateContracts` (enum)
+- `BolAffiliateContracts.API` (struct)
+- `BolAffiliateContracts.API.CommissionReport` (struct)
+- `BolAffiliateContracts.API.CommissionReport.Interface` (protocol)
+- `BolAffiliateContracts.API.CommissionReport.Request` (enum)
+- `BolAffiliateContracts.API.CommissionReport.Request.GetQuery` (struct)
+- `BolAffiliateContracts.API.Interface` (protocol)
+- `BolAffiliateContracts.API.OrderReport` (struct)
+- `BolAffiliateContracts.API.OrderReport.Interface` (protocol)
+- `BolAffiliateContracts.API.OrderReport.Request` (enum)
+- `BolAffiliateContracts.API.OrderReport.Request.GetQuery` (struct)
+- `BolAffiliateContracts.API.Products` (struct)
+- `BolAffiliateContracts.API.Products.Categories` (struct)
+- `BolAffiliateContracts.API.Products.Categories.Interface` (protocol)
+- `BolAffiliateContracts.API.Products.Categories.Reply` (enum)
+- `BolAffiliateContracts.API.Products.Categories.Reply.GetHeaders` (struct)
+- `BolAffiliateContracts.API.Products.Categories.Reply.GetHeaders.Values` (struct)
+- `BolAffiliateContracts.API.Products.Categories.Reply.GetHeaders.Values.ContentLanguage` (enum)
+- `BolAffiliateContracts.API.Products.Categories.Request` (enum)
+- `BolAffiliateContracts.API.Products.Categories.Request.GetHeaders` (struct)
+- `BolAffiliateContracts.API.Products.Categories.Request.GetHeaders.Values` (struct)
+- `BolAffiliateContracts.API.Products.Categories.Request.GetHeaders.Values.AcceptLanguage` (enum)
+- `BolAffiliateContracts.API.Products.Interface` (protocol)
+- `BolAffiliateContracts.API.Products.Lists` (struct)
+- `BolAffiliateContracts.API.Products.Lists.Interface` (protocol)
+- `BolAffiliateContracts.API.Products.Lists.Popular` (struct)
+- `BolAffiliateContracts.API.Products.Lists.Popular.Interface` (protocol)
+- `BolAffiliateContracts.API.Products.Lists.Popular.Reply` (enum)
+- `BolAffiliateContracts.API.Products.Lists.Popular.Reply.GetHeaders` (struct)
+- `BolAffiliateContracts.API.Products.Lists.Popular.Reply.GetHeaders.Values` (struct)
+- `BolAffiliateContracts.API.Products.Lists.Popular.Reply.GetHeaders.Values.ContentLanguage` (enum)
+- `BolAffiliateContracts.API.Products.Lists.Popular.Request` (enum)
+- `BolAffiliateContracts.API.Products.Lists.Popular.Request.GetHeaders` (struct)
+- `BolAffiliateContracts.API.Products.Lists.Popular.Request.GetHeaders.Values` (struct)
+- `BolAffiliateContracts.API.Products.Lists.Popular.Request.GetHeaders.Values.AcceptLanguage` (enum)
+- `BolAffiliateContracts.API.Products.Lists.Popular.Request.GetQuery` (struct)
+- `BolAffiliateContracts.API.Products.Lists.Popular.Request.GetQuery.CountryCode` (enum)
+- `BolAffiliateContracts.API.Products.Media` (struct)
+- `BolAffiliateContracts.API.Products.Media.Interface` (protocol)
+- `BolAffiliateContracts.API.Products.Offers` (struct)
+- `BolAffiliateContracts.API.Products.Offers.Best` (struct)
+- `BolAffiliateContracts.API.Products.Offers.Best.Interface` (protocol)
+- `BolAffiliateContracts.API.Products.Offers.Best.Reply` (enum)
+- `BolAffiliateContracts.API.Products.Offers.Best.Reply.GetHeaders` (struct)
+- `BolAffiliateContracts.API.Products.Offers.Best.Reply.GetHeaders.Values` (struct)
+- `BolAffiliateContracts.API.Products.Offers.Best.Reply.GetHeaders.Values.ContentLanguage` (enum)
+- `BolAffiliateContracts.API.Products.Offers.Best.Request` (enum)
+- `BolAffiliateContracts.API.Products.Offers.Best.Request.GetHeaders` (struct)
+- `BolAffiliateContracts.API.Products.Offers.Best.Request.GetHeaders.Values` (struct)
+- `BolAffiliateContracts.API.Products.Offers.Best.Request.GetHeaders.Values.AcceptLanguage` (enum)
+- `BolAffiliateContracts.API.Products.Offers.Best.Request.GetQuery` (struct)
+- `BolAffiliateContracts.API.Products.Offers.Best.Request.GetQuery.CountryCode` (enum)
+- `BolAffiliateContracts.API.Products.Offers.Interface` (protocol)
+- `BolAffiliateContracts.API.Products.Ratings` (struct)
+- `BolAffiliateContracts.API.Products.Ratings.Interface` (protocol)
+- `BolAffiliateContracts.API.Products.Ratings.Reply` (enum)
+- `BolAffiliateContracts.API.Products.Ratings.Reply.GetHeaders` (struct)
+- `BolAffiliateContracts.API.Products.Ratings.Reply.GetHeaders.Values` (struct)
+- `BolAffiliateContracts.API.Products.Recommendations` (struct)
+- `BolAffiliateContracts.API.Products.Recommendations.Interface` (protocol)
+- `BolAffiliateContracts.API.Products.Recommendations.Reply` (enum)
+- `BolAffiliateContracts.API.Products.Recommendations.Reply.GetHeaders` (struct)
+- `BolAffiliateContracts.API.Products.Recommendations.Reply.GetHeaders.Values` (struct)
+- `BolAffiliateContracts.API.Products.Recommendations.Reply.GetHeaders.Values.ContentLanguage` (enum)
+- `BolAffiliateContracts.API.Products.Reply` (enum)
+- `BolAffiliateContracts.API.Products.Reply.GetHeaders` (struct)
+- `BolAffiliateContracts.API.Products.Reply.GetHeaders.Values` (struct)
+- `BolAffiliateContracts.API.Products.Reply.GetHeaders.Values.ContentLanguage` (enum)
+- `BolAffiliateContracts.API.Products.Request` (enum)
+- `BolAffiliateContracts.API.Products.Request.GetHeaders` (struct)
+- `BolAffiliateContracts.API.Products.Request.GetHeaders.Values` (struct)
+- `BolAffiliateContracts.API.Products.Request.GetHeaders.Values.AcceptLanguage` (enum)
+- `BolAffiliateContracts.API.Products.Request.GetQuery` (struct)
+- `BolAffiliateContracts.API.Products.Request.GetQuery.CountryCode` (enum)
+- `BolAffiliateContracts.API.Products.Search` (struct)
+- `BolAffiliateContracts.API.Products.Search.Interface` (protocol)
+- `BolAffiliateContracts.API.Products.Search.Reply` (enum)
+- `BolAffiliateContracts.API.Products.Search.Reply.GetHeaders` (struct)
+- `BolAffiliateContracts.API.Products.Search.Reply.GetHeaders.Values` (struct)
+- `BolAffiliateContracts.API.Products.Search.Reply.GetHeaders.Values.ContentLanguage` (enum)
+- `BolAffiliateContracts.API.Products.Search.Request` (enum)
+- `BolAffiliateContracts.API.Products.Search.Request.GetHeaders` (struct)
+- `BolAffiliateContracts.API.Products.Search.Request.GetHeaders.Values` (struct)
+- `BolAffiliateContracts.API.Products.Search.Request.GetHeaders.Values.AcceptLanguage` (enum)
+- `BolAffiliateContracts.API.Products.Search.Request.GetQuery` (struct)
+- `BolAffiliateContracts.API.Products.Search.Request.GetQuery.CountryCode` (enum)
+- `BolAffiliateContracts.API.Products.Search.Request.GetQuery.Sort` (enum)
+- `BolAffiliateContracts.API.Products.ToEan` (struct)
+- `BolAffiliateContracts.API.Products.ToEan.Interface` (protocol)
+- `BolAffiliateContracts.API.Products.Variants` (struct)
+- `BolAffiliateContracts.API.Products.Variants.Interface` (protocol)
+- `BolAffiliateContracts.API.Products.Variants.Reply` (enum)
+- `BolAffiliateContracts.API.Products.Variants.Reply.GetHeaders` (struct)
+- `BolAffiliateContracts.API.Products.Variants.Reply.GetHeaders.Values` (struct)
+- `BolAffiliateContracts.API.Products.Variants.Reply.GetHeaders.Values.ContentLanguage` (enum)
+- `BolAffiliateContracts.API.Products.Variants.Request` (enum)
+- `BolAffiliateContracts.API.Products.Variants.Request.GetHeaders` (struct)
+- `BolAffiliateContracts.API.Products.Variants.Request.GetHeaders.Values` (struct)
+- `BolAffiliateContracts.API.Products.Variants.Request.GetHeaders.Values.AcceptLanguage` (enum)
+- `BolAffiliateContracts.API.Products.Variants.Request.GetQuery` (struct)
+- `BolAffiliateContracts.API.Products.Variants.Request.GetQuery.CountryCode` (enum)
+- `BolAffiliateContracts.API.PromotionReport` (struct)
+- `BolAffiliateContracts.API.PromotionReport.Interface` (protocol)
+- `BolAffiliateContracts.API.PromotionReport.Request` (enum)
+- `BolAffiliateContracts.API.PromotionReport.Request.GetQuery` (struct)
+
+### Bol_Affiliate_Test_Support
+
+- `BolAffiliateContracts.API.Laws` (enum)
+
+### Bol_Affiliate_Types
+
+- `Bol.Affiliate` (enum)
+- `Bol.Affiliate.CommissionReportResponseV2` (struct)
+- `Bol.Affiliate.CommissionV2` (struct)
+- `Bol.Affiliate.ConverterResponse` (struct)
+- `Bol.Affiliate.Failure` (enum)
+- `Bol.Affiliate.Failure.Explanation` (struct)
+- `Bol.Affiliate.Failure.Refusal` (struct)
+- `Bol.Affiliate.Failure.Refusal.Body` (typealias)
+- `Bol.Affiliate.Failure.Refusal.Buffer` (typealias)
+- `Bol.Affiliate.Failure.Refusal.Failure` (typealias)
+- `Bol.Affiliate.Failure.Refusal.Input` (typealias)
+- `Bol.Affiliate.Failure.Refusal.Output` (typealias)
+- `Bol.Affiliate.Failure.Violation` (struct)
+- `Bol.Affiliate.ImageRendition` (struct)
+- `Bol.Affiliate.MainProductImage` (struct)
+- `Bol.Affiliate.OrderItemV2` (struct)
+- `Bol.Affiliate.OrderReportResponseV2` (struct)
+- `Bol.Affiliate.ProductBestOfferResponse` (struct)
+- `Bol.Affiliate.ProductBestOfferResponse.Condition` (enum)
+- `Bol.Affiliate.ProductBestOfferResponse.CountryCode` (enum)
+- `Bol.Affiliate.ProductCategoriesResponse` (struct)
+- `Bol.Affiliate.ProductCategoryTree` (struct)
+- `Bol.Affiliate.ProductGpc` (struct)
+- `Bol.Affiliate.ProductGpc.Level` (enum)
+- `Bol.Affiliate.ProductImage` (struct)
+- `Bol.Affiliate.ProductListResponse` (struct)
+- `Bol.Affiliate.ProductMediaResponse` (struct)
+- `Bol.Affiliate.ProductOffer` (struct)
+- `Bol.Affiliate.ProductRatingDistribution` (struct)
+- `Bol.Affiliate.ProductRatingResponse` (struct)
+- `Bol.Affiliate.ProductRecommendationsResponse` (struct)
+- `Bol.Affiliate.ProductResponse` (struct)
+- `Bol.Affiliate.ProductSearchResponse` (struct)
+- `Bol.Affiliate.ProductSpecification` (struct)
+- `Bol.Affiliate.ProductSpecificationGroup` (struct)
+- `Bol.Affiliate.ProductVariant` (struct)
+- `Bol.Affiliate.ProductVariantGroup` (struct)
+- `Bol.Affiliate.ProductVariantsResponse` (struct)
+- `Bol.Affiliate.PromotionReportResponseV2` (struct)
+- `Bol.Affiliate.PromotionV2` (struct)
+- `Bol.Affiliate.RangeRefinement` (struct)
+- `Bol.Affiliate.Refinement` (struct)
+- `Bol.Affiliate.RefinementValue` (struct)
+- `Bol.Affiliate.RelevantRefinements` (struct)
+- `Bol.Affiliate.Seller` (struct)
 
 ## Operations
 
