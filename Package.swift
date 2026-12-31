@@ -22,6 +22,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/bol-publications", branch: "main"),
+        .package(url: "https://github.com/rule-interfaces/bol-oauth", branch: "main"),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Either", "Form", "Interface", "JSON"]),
@@ -45,8 +46,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-6749", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
-        .package(url: "https://github.com/rule-codes/ietf-rfc-9207", branch: "main"),
-        .package(url: "https://github.com/rule-codes/oauth", branch: "main"),
         .package(url: "https://github.com/rule-codes/time", branch: "main"),
     ],
     targets: [
@@ -99,13 +98,9 @@ let package = Package(
             name: "Bol Affiliate HTTP Client",
             dependencies: [
                 .target(name: "Bol Affiliate"),
-                .product(name: "Clock Concurrency", package: "clock", condition: .when(traits: ["HTTPClient"])),
-                .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "Bol OAuth", package: "bol-oauth", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client Interface", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["HTTPClient"])),
-                .product(name: "IETF RFC 6749", package: "ietf-rfc-6749", condition: .when(traits: ["HTTPClient"])),
-                .product(name: "IETF RFC 9207", package: "ietf-rfc-9207", condition: .when(traits: ["HTTPClient"])),
-                .product(name: "OAuth", package: "oauth", condition: .when(traits: ["HTTPClient"])),
             ]
         ),
         .target(

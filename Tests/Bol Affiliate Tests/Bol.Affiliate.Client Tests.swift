@@ -34,13 +34,13 @@
 
         static func client(_ desk: Desk, wall: Clock.Wall) throws -> Bol.Affiliate.Path {
             let network = HTTP.Client.answered { request in await desk.answer(request) }
-            let client = try Bol.Affiliate.client(
-                identifier: try .init("client"),
-                secret: try .init("secret"),
+            let login = try Bol.OAuth(
+                as: try .init("client"),
+                secret: OAuth.Hidden(try .init("secret")),
                 over: network,
                 wall: wall
             )
-            return Bol.Affiliate.Path(Bol.Affiliate.API(over: client))
+            return Bol.Affiliate.Path(Bol.Affiliate.API(over: login.client(at: Bol.Affiliate.origin)))
         }
 
         @Test
