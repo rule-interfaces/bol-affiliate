@@ -1,0 +1,5 @@
+# Notice
+
+The package is made from the API descriptions that bol publishes at https://api.bol.com, which `Tests/Fixtures` holds unchanged: the Marketing Catalog API (10 operations) and the Affiliate Reporting API version 2 (3 operations); `Tests/Fixtures/NOTICE.md` gives their addresses and checksums. Those files are bol's and stand under bol's terms; they state no open licence. They are published here by a decision of the maintainer and not by a permission of bol. Our licences cover only what we add. This package is independent of bol.
+
+The generated code differs from the descriptions where `Tests/Fixtures/profile.json` says so: an EAN is a GTIN, a number that is no valid GTIN stays readable as the text bol sent, and the Catalog API's common prefix `/marketing/catalog/v1` stands in its server, so the calls read `products.search`, `product(ean)` and `bolProduct(id)`. `swift run --traits Generator "Bol Affiliate Generator" generate --description Tests/Fixtures/catalog-api-v1.json` writes the code again, and `coverage` in the place of `generate` lists what is missing.
